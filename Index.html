@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Amandeep Collection</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+background:#111;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.search-box{
+display:flex;
+align-items:center;
+}
+
+.search-box input{
+padding:10px;
+width:250px;
+border:none;
+outline:none;
+border-radius:5px 0 0 5px;
+}
+
+.search-box button{
+padding:10px 15px;
+background:#ff3b3b;
+color:white;
+border:none;
+border-radius:0 5px 5px 0;
+cursor:pointer;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.hero{
+height:500px;
+background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:55px;
+}
+
+.hero p{
+font-size:22px;
+margin:20px 0;
+}
+
+button{
+padding:15px 35px;
+background:#ff3b3b;
+color:white;
+border:none;
+font-size:18px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+text-align:center;
+}
+
+.card img{
+width:100%;
+border-radius:8px;
+}
+
+.card h3{
+margin:15px 0;
+}
+
+.price{
+font-size:22px;
+color:red;
+font-weight:bold;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<a href="D:\Jimshan\Index.html" class="back">Amandeep Collection</a>
+</div>
+
+<div class="search-box">
+<input
+type="text"
+id="search"
+placeholder="Search products..."
+onkeyup="searchProduct()">
+
+<button>🔍</button>
+</div>
+
+
+</header>
+
+<section class="hero">
+
+<h1>Welcome to Amandeep Clothing</h1>
+
+<p>Premium Women's Suit Collection</p>
+
+<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+Shop Now
+</button>
+
+</section>
+
+<section class="products" id="products">
+
+<div class="card">
+
+<img src="D:\Jimshan\Images\Suit 1\1.png">
+
+<h3>White Cord Set</h3>
+
+<p class="price">₹1499</p>
+
+<button><a href="D:\Jimshan\Suit 1.html" class="back">Buy Now</a></button>
+
+</div>
+
+<div class="card">
+
+<img src="https://via.placeholder.com/300x350">
+
+<h3>Cotton Suit</h3>
+
+<p class="price">₹999</p>
+
+<button>Buy Now</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://via.placeholder.com/300x350">
+
+<h3>Party Wear Suit</h3>
+
+<p class="price">₹1299</p>
+
+<button>Buy Now</button>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Amandeep Clothing | All Rights Reserved
+
+</footer>
+
+<script>
+
+function searchProduct(){
+
+let input=document.getElementById("search").value.toLowerCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(function(card){
+
+let product=card.querySelector("h3").innerText.toLowerCase();
+
+if(product.includes(input)){
+card.style.display="block";
+}
+else{
+card.style.display="none";
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
